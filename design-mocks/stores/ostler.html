@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ostler</title>
+<style>
+@font-face { font-family: Archivo; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Fraunces; src: url("../../public/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #10110f; color: #efece4; font-family: Archivo, sans-serif; }
+img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a { color: inherit; text-decoration: none; }
+header { display: flex; justify-content: space-between; padding: 18px 4vw; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+.hero { position: relative; min-height: 92vh; }
+.hero img { position: absolute; inset: 0; }
+.hero .veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,17,15,0.72), rgba(16,17,15,0.05) 50%); }
+.hero-copy { position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 6vh 4vw; }
+h1 { font-family: Fraunces, serif; font-weight: 500; font-size: clamp(72px, 14vw, 168px); line-height: 0.8; margin: 0; letter-spacing: -0.045em; }
+.hero p { max-width: 36ch; font-size: 16px; }
+.row { display: grid; grid-template-columns: 1.2fr 0.8fr; }
+.row .ph { min-height: 560px; background: #2a2926; }
+.panel { padding: 48px 4vw; display: flex; flex-direction: column; justify-content: flex-end; background: #181815; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 16px 0; border-top: 1px solid #3a3833; font-size: 16px; }
+td:last-child { text-align: right; color: #e23b14; }
+h2 { font-family: Fraunces, serif; font-weight: 500; font-size: 48px; margin: 0 0 12px; letter-spacing: -0.03em; }
+.note { padding: 72px 4vw; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+footer { padding: 32px 4vw 48px; display: flex; justify-content: space-between; border-top: 1px solid #3a3833; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+@media (max-width: 700px) {
+  h1 { font-size: 76px; }
+  .row, .note { grid-template-columns: 1fr; }
+  .row .ph { min-height: 420px; }
+  header span:nth-child(2) { display: none; }
+}
+</style>
+</head>
+<body>
+  <header><span>Ostler</span><span>Look 04 · Field</span><span>Bag (0)</span></header>
+  <section class="hero">
+    <img src="../img/ostler-1.jpg" alt="" />
+    <div class="veil"></div>
+    <div class="hero-copy">
+      <h1>Ostler</h1>
+      <p>Heavy cloth for people who wear a jacket until it fails. Cut in small runs. No seasonal story, just the next lot.</p>
+    </div>
+  </section>
+  <section class="row">
+    <div class="ph"><img src="../img/ostler-2.jpg" alt="" /></div>
+    <div class="panel">
+      <h2>Lot 04</h2>
+      <table>
+        <tr><td>Field jacket</td><td>$240</td></tr>
+        <tr><td>Heavy tee</td><td>$55</td></tr>
+        <tr><td>Work trouser</td><td>$160</td></tr>
+        <tr><td>Wool cap</td><td>$40</td></tr>
+        <tr><td>Overshirt</td><td>$180</td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="note">
+    <h2>Cloth first. Logo never.</h2>
+    <p>Ostler is a workwear cut, not a character. The label is inside the neck. The cloth is the thing you are paying for: weight, seam, pocket. If a piece needs a slogan, it does not ship.</p>
+  </section>
+  <footer><span>Ostler Supply</span><span>Shipping at checkout</span><span>Size guide</span></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { site } from "../data/site";
+import { breadcrumbs } from "../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Terms", path: "/terms" },
+];
+const description = "Terms of service for Digital Nyst engagements. Fees, ad spend, intellectual property, confidentiality, and the limits of what we promise.";
+---
+
+<Base title="Terms of service" description={description} path="/terms" schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap prose">
+      <Breadcrumbs items={trail} />
+      <h1>Terms of service</h1>
+      <p class="fine">Last updated: 12 December 2026</p>
+      <p>These terms cover work you hire Digital Nyst to do, and your use of this website. A statement of work or a proposal controls if it conflicts with a detail below. Digital Nyst is at {site.street}, {site.locality}, {site.city}, {site.country}. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <h2>The work</h2>
+      <p>We provide search, media, site, and related marketing services as described in the agreement for your account. We do not guarantee rankings, revenue, or a specific number of leads. We do the work described, and we report it so you can audit it.</p>
+      <h2>Fees</h2>
+      <p>Public retainers are Starter at $999, Growth at $1,799, and Scale at $2,799 per month, in US dollars. Your agreement states the fee that applies. Fees are payable monthly in advance unless the agreement says otherwise. Advertising spend is paid by you to the advertising platforms. It is not part of the retainer.</p>
+      <p>Either party may end a monthly engagement with 30 days’ written notice, unless the agreement sets a different notice period. Work done up to the end date is payable. You keep the accounts (ads, analytics, site, profiles) that are in your name.</p>
+      <h2>Your materials</h2>
+      <p>You are responsible for the accuracy of information you give us, and for having the right to use the logos, copy, and data you supply. You give us access to the accounts the work requires.</p>
+      <h2>Intellectual property</h2>
+      <p>You own your brand, your accounts, and the final deliverables we create specifically for you, once the related invoices are paid. We keep our methods, templates, and anything we built before the engagement or for our own practice. We may describe the work in anonymized form, without your name, unless we agree otherwise in writing.</p>
+      <h2>Confidentiality</h2>
+      <p>Each party keeps the other’s non-public information confidential and uses it only for the engagement. This does not cover information that is already public, or that the law requires to be disclosed.</p>
+      <h2>Liability</h2>
+      <p>To the extent the law allows, our total liability arising out of an engagement is limited to the fees you paid us for that engagement in the three months before the claim. We are not liable for lost profits, lost revenue, or indirect damages. Nothing in these terms limits liability that cannot legally be limited.</p>
+      <h2>The website</h2>
+      <p>The pages on this site are general information, not a promise that a result on a case study will repeat for you. Case studies name the market and the work, not the client. You may not copy the site’s design or copy for your own commercial use.</p>
+      <h2>Law</h2>
+      <p>These terms are governed by the laws of Pakistan. The courts of Lahore have jurisdiction, without limiting any right a consumer has that cannot be waived.</p>
+      <h2>Contact</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a> · {site.phoneDisplay}</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+import type { Metric, ResultGroup } from "../lib/types";
+interface Props { groups: ResultGroup[]; }
+const { groups } = Astro.props;
+---
+
+{groups.map((group) => (
+  <div>
+    <h2>{group.title}</h2>
+    <ul class="metrics">
+      {group.items.map((item) => (
+        <li>
+          <p class="metric-label">{item.label}</p>
+          {item.kind === "range" ? (
+            <p class="metric-range">
+              <span>{item.before}</span><span class="metric-to">to</span><span>{item.after}</span>
+            </p>
+          ) : (
+            <p class="metric-single">{item.value}</p>
+          )}
+          {item.kind === "range" && <p class="metric-change">{item.change}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+))}

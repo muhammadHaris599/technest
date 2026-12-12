@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Form from "../components/Form.astro";
+import { breadcrumbs } from "../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Revenue Leak Audit", path: "/audit" },
+];
+const description = "Free Revenue Leak Audit from Digital Nyst. A written look at the queries, pages, profile, ads, and tracking that are costing you revenue.";
+---
+
+<Base title="Free Revenue Leak Audit" description={description} path="/audit" showBar={false} schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <Breadcrumbs items={trail} />
+        <p class="kicker">Free</p>
+        <h1>Revenue Leak Audit.</h1>
+        <p class="lede">Send the site. We reply by email with where revenue is slipping. If a call is the faster way through it, book one. The audit itself does not require the call.</p>
+        <h2>What we look at</h2>
+        <ul class="plain-list">
+          <li>Queries you should own that someone else answers</li>
+          <li>Pages that rank and do not convert</li>
+          <li>Titles with impressions and a weak click</li>
+          <li>The Google Business Profile, if the phone is the sale</li>
+          <li>Paid terms buying curiosity</li>
+          <li>Forms and calls that are not tracked</li>
+        </ul>
+      </div>
+      <Form source="audit" subject="Revenue Leak Audit request" variant="audit" />
+    </div>
+  </section>
+</Base>

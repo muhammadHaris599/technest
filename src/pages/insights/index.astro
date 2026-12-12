@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { breadcrumbs } from "../../lib/schema";
+
+const posts = (await getCollection("insights")).sort((a, b) => +b.data.date - +a.data.date);
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Insights", path: "/insights" },
+];
+const description = "Notes from Digital Nyst on revenue leaks, AI search citations, and why the product page does the selling.";
+---
+
+<Base title="Insights" description={description} path="/insights" schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">Insights</p>
+      <h1>Notes from the work.</h1>
+      <p class="lede">Specific, and tied to engagements we can describe. Not a content calendar for its own sake.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ul class="insight-list">
+        {posts.map((post) => (
+          <li>
+            <a href={`/insights/${post.id}`}>
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                {post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+              </time>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

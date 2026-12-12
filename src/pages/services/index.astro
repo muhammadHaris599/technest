@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { services } from "../../data/services";
+import { breadcrumbs } from "../../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+];
+const description = "Search, AI search, paid media, conversion, Shopify, lead generation, email, social, and white-label SEO. One system, scoped to the retainer.";
+---
+
+<Base title="Services" description={description} path="/services" schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">Services</p>
+      <h1>The parts of a revenue machine.</h1>
+      <p class="lede">Hire one channel or the set. The method is the same either way: diagnose the leak, build the fix, launch it, then compound it.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="index-list">
+        {services.map((service, index) => (
+          <a class="index-row" href={`/services/${service.slug}`}>
+            <span class="index-num">{String(index + 1).padStart(2, "0")}</span>
+            <span class="index-name">{service.name}</span>
+            <span class="index-out">{service.title}</span>
+            <span class="index-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

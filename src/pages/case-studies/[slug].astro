@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Metrics from "../../components/Metrics.astro";
+import Sections from "../../components/Sections.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { caseStudies, relatedCases } from "../../data/case-studies";
+import { site } from "../../data/site";
+import { articleNode, breadcrumbs } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+const { study } = Astro.props;
+const path = `/case-studies/${study.slug}`;
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Work", path: "/case-studies" },
+  { name: study.client, path },
+];
+const related = relatedCases(study.slug);
+---
+
+<Base
+  title={study.title}
+  description={study.description}
+  path={path}
+  ogType="article"
+  published={site.published}
+  schema={[
+    breadcrumbs(trail),
+    articleNode({ headline: study.title, description: study.description, path, date: site.published }),
+  ]}
+>
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <Breadcrumbs items={trail} />
+        <p class="kicker">Case study · {study.client} · {study.market} · {study.timeframe}</p>
+        <h1>{study.title}</h1>
+        <p class="lede">{study.lede}</p>
+        <ul class="tags">
+          {study.services.map((service) => <li>{service}</li>)}
+        </ul>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="wrap prose">
+        {study.results && <Metrics groups={study.results} />}
+        {study.outcomes && (
+          <>
+            <h2>At a glance</h2>
+            <ul>{study.outcomes.map((item) => <li>{item}</li>)}</ul>
+          </>
+        )}
+        <Sections sections={study.sections} />
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2 class="block-title">More work</h2>
+        <ul class="related">
+          {related.map((item) => (
+            <li>
+              <a href={`/case-studies/${item.slug}`}>
+                <strong>{item.client}</strong> — {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <CtaBand title="Want this standard of work on your account?" text="Start with the audit, or book the call. We will tell you if we are the wrong fit." />
+  </article>
+</Base>

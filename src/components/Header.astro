@@ -1,0 +1,52 @@
+---
+import { nav, site } from "../data/site";
+import { services } from "../data/services";
+import Logo from "./Logo.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) => path === href || (href !== "/" && path.startsWith(href));
+---
+
+<header class="header" data-header>
+  <a class="logo" href="/" aria-label="Digital Nyst, home">
+    <Logo />
+  </a>
+  <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+    <span class="nav-toggle-open">Menu</span>
+    <span class="nav-toggle-close">Close</span>
+  </button>
+  <nav class="site-nav" id="site-nav" data-nav>
+    <ul class="nav-links">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+            {item.href === "/services" && (
+              <ul class="nav-sub">
+                {services.map((service) => (
+                  <li>
+                    <a href={`/services/${service.slug}`}>{service.nav}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="header-cta">
+      <a class="btn btn-line" href="/audit">Free audit</a>
+      <a class="btn btn-solid" href={site.calendly} target="_blank" rel="noopener noreferrer">
+        Book a call <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-toggle-close { display: none; }
+  :global(body.nav-open) .nav-toggle-open { display: none; }
+  :global(body.nav-open) .nav-toggle-close { display: inline; }
+</style>

@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { industries } from "../../data/industries";
+import { breadcrumbs } from "../../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Industries", path: "/industries" },
+];
+const description = "Industries Digital Nyst works in: local services, ecommerce, legal, and B2B SaaS, plus fintech, healthcare, and automotive.";
+---
+
+<Base title="Industries" description={description} path="/industries" schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">Industries</p>
+      <h1>The markets we already know how to read.</h1>
+      <p class="lede">Also in the work, without a page of their own yet: fintech and compliance, healthcare, and automotive. Automotive is written up as the UAE marketplace case.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="index-list">
+        {industries.map((industry, index) => (
+          <a class="index-row" href={`/industries/${industry.slug}`}>
+            <span class="index-num">{String(index + 1).padStart(2, "0")}</span>
+            <span class="index-name">{industry.name}</span>
+            <span class="index-out">{industry.title}</span>
+            <span class="index-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+        <a class="index-row" href="/case-studies/uae-automotive-marketplace">
+          <span class="index-num">05</span>
+          <span class="index-name">Automotive</span>
+          <span class="index-out">A UAE marketplace, aimed at purchase and lead queries</span>
+          <span class="index-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

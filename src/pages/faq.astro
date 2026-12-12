@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { faqs } from "../data/faqs";
+import { breadcrumbs, faqPage } from "../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "FAQ", path: "/faq" },
+];
+const description = "Questions about working with Digital Nyst: the audit, retainers, ad spend, timelines, guarantees, and white-label SEO.";
+---
+
+<Base title="FAQ" description={description} path="/faq" schema={[breadcrumbs(trail), faqPage(faqs)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">FAQ</p>
+      <h1>Straight answers.</h1>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap faq">
+      {faqs.map((faq) => (
+        <details>
+          <summary>{faq.q}</summary>
+          <div class="faq-a"><div><p>{faq.a}</p></div></div>
+        </details>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

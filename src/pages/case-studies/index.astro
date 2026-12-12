@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { caseStudies } from "../../data/case-studies";
+import { breadcrumbs } from "../../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Work", path: "/case-studies" },
+];
+const description = "Case studies from Digital Nyst. Immigration, Shopify revenue, local services, and the engagements we can describe without inventing a number.";
+---
+
+<Base title="Work" description={description} path="/case-studies" schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">Work</p>
+      <h1>Engagements, with the client unnamed.</h1>
+      <p class="lede">Where we have a figure, it is on the page. Where we do not, the page says what changed and stops there.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ul class="work-list">
+        {caseStudies.map((study) => (
+          <li>
+            <a href={`/case-studies/${study.slug}`}>
+              <strong>{study.client}</strong>
+              <span>{study.title}</span>
+              <span>{study.timeframe}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

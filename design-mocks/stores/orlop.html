@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orlop</title>
+<style>
+@font-face { font-family: Fraunces; src: url("../../public/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: Fraunces; src: url("../../public/fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: Familjen; src: url("../../public/fonts/familjen.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fbfbfa; color: #141414; font-family: Familjen, sans-serif; }
+img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a { color: inherit; text-decoration: none; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 28px 7vw; }
+.logo { font-family: Fraunces, serif; font-style: italic; font-size: 26px; }
+nav { display: flex; gap: 22px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.rule { height: 1px; background: #a68556; margin: 0 7vw; }
+.hero { display: grid; grid-template-columns: 0.7fr 1.3fr; min-height: 86vh; padding: 4vh 7vw 6vh; gap: 40px; }
+.hero-copy { display: flex; flex-direction: column; justify-content: flex-end; }
+h1 { font-family: Fraunces, serif; font-weight: 500; font-size: clamp(46px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.03em; margin: 0 0 16px; }
+.frame { background: #f3f1ee; min-height: 640px; }
+.pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 24px 7vw 80px; }
+.pieces article { border-top: 1px solid #e6e2dc; padding-top: 16px; }
+.pieces h3 { font-family: Fraunces, serif; font-weight: 500; font-size: 28px; margin: 0 0 6px; }
+.gold { color: #8c7044; }
+.quiet { padding: 0 7vw 80px; max-width: 46rem; }
+h2 { font-family: Fraunces, serif; font-weight: 500; font-size: 40px; margin: 0 0 12px; }
+footer { display: flex; justify-content: space-between; padding: 24px 7vw 56px; border-top: 1px solid #e6e2dc; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+@media (max-width: 700px) {
+  nav { display: none; }
+  .hero, .pieces { grid-template-columns: 1fr; }
+  .frame { min-height: 420px; }
+  h1 { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">Orlop</div>
+    <nav><a href="#pieces">Pieces</a><a href="#quiet">Atelier</a><a href="#pieces">Appointments</a></nav>
+  </header>
+  <div class="rule"></div>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="gold">Finished by hand</p>
+      <h1>Jewelry with a small vocabulary.</h1>
+      <p>Four forms. Gold and pearl. Nothing seasonal, nothing numbered as a drop. If a size is gone, it is made again.</p>
+    </div>
+    <div class="frame"><img src="../img/orlop-1.jpg" alt="" /></div>
+  </section>
+  <section class="pieces" id="pieces">
+    <article><h3>Signet</h3><p>A low face, engraved if you want a letter.</p><p class="gold">$420</p></article>
+    <article><h3>Chain</h3><p>A fine trace, with a clasp that closes properly.</p><p class="gold">$280</p></article>
+    <article><h3>Studs</h3><p>Pearl, matched, on a plain post.</p><p class="gold">$190</p></article>
+  </section>
+  <section class="quiet" id="quiet">
+    <img src="../img/orlop-2.jpg" alt="" style="height:420px;margin-bottom:28px" />
+    <h2>One piece is enough.</h2>
+    <p>Width and metal are chosen in the studio or from the options on the product page. We do not show a model wearing twelve things at once. One piece, photographed alone, is enough to decide.</p>
+  </section>
+  <footer><span>Orlop</span><span>Sizing</span><span>Care</span></footer>
+</body>
+</html>

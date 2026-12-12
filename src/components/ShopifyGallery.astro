@@ -1,0 +1,92 @@
+---
+import { shots } from "../data/shopify-work";
+---
+
+<section class="section" aria-labelledby="storefronts-title">
+  <div class="wrap-wide">
+    <p class="section-index">Storefronts</p>
+    <h2 class="block-title" id="storefronts-title">Six catalogs, six homepages.</h2>
+    <p class="lede">Hover a screen to move through the page. Open it for the full length, desktop and phone.</p>
+    {shots.map((shot) => (
+      <article class="shot">
+        <div class="shot-stage">
+          <div class="laptop">
+            <div class="laptop-screen device-screen">
+              <button
+                class="device"
+                type="button"
+                data-open-shot
+                data-title={shot.name}
+                data-desktop={shot.desktop.webp}
+                data-mobile={shot.mobile.webp}
+                data-alt-desktop={`${shot.name} ${shot.category.toLowerCase()} storefront, full desktop homepage`}
+                data-alt-mobile={`${shot.name} ${shot.category.toLowerCase()} storefront, full phone homepage`}
+                aria-label={`View the ${shot.name} homepage on desktop and phone`}
+              >
+                <picture>
+                  <source srcset={shot.desktop.avif} type="image/avif" />
+                  <img
+                    src={shot.desktop.webp}
+                    width={shot.desktop.width}
+                    height={shot.desktop.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <span class="view-hint">Full page</span>
+              </button>
+            </div>
+            <div class="laptop-base" aria-hidden="true"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-screen device-screen">
+              <button
+                class="device"
+                type="button"
+                data-open-shot
+                data-title={shot.name}
+                data-desktop={shot.desktop.webp}
+                data-mobile={shot.mobile.webp}
+                data-alt-desktop={`${shot.name} ${shot.category.toLowerCase()} storefront, full desktop homepage`}
+                data-alt-mobile={`${shot.name} ${shot.category.toLowerCase()} storefront, full phone homepage`}
+                aria-label={`View the ${shot.name} phone homepage`}
+              >
+                <picture>
+                  <source srcset={shot.mobile.avif} type="image/avif" />
+                  <img
+                    src={shot.mobile.webp}
+                    width={shot.mobile.width}
+                    height={shot.mobile.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <span class="view-hint">Full page</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="shot-copy">
+          <h3>{shot.name}</h3>
+          <p>{shot.category}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <dialog class="lightbox" data-lightbox>
+    <div class="lightbox-bar">
+      <p data-shot-title></p>
+      <button type="button" data-close-shot>Close</button>
+    </div>
+    <figure>
+      <figcaption>Desktop</figcaption>
+      <img data-shot-desktop alt="" />
+    </figure>
+    <figure>
+      <figcaption>Phone</figcaption>
+      <img data-shot-mobile alt="" width="780" />
+    </figure>
+  </dialog>
+</section>

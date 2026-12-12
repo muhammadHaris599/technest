@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Low Ember</title>
+<style>
+@font-face { font-family: Newsreader; src: url("../fonts/newsreader.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Newsreader; src: url("../fonts/newsreader-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Familjen; src: url("../../public/fonts/familjen.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f1e7; color: #2a160f; font-family: Familjen, sans-serif; }
+img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a { color: inherit; text-decoration: none; }
+.bar { text-align: center; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 10px; border-bottom: 1px solid #e2d5c6; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 18px 5vw; border-bottom: 1px solid #e2d5c6; }
+.logo { font-family: Newsreader, serif; font-style: italic; font-size: 32px; }
+.stamp { width: 54px; height: 54px; border: 2px solid #b42318; border-radius: 50%; color: #b42318; display: grid; place-items: center; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-8deg); }
+nav { display: flex; gap: 18px; font-size: 14px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 78vh; }
+.hero-copy { padding: 8vh 5vw; display: flex; flex-direction: column; justify-content: center; }
+h1 { font-family: Newsreader, serif; font-weight: 400; font-size: clamp(52px, 6vw, 86px); line-height: 0.92; margin: 8px 0 16px; }
+.hero-photo { min-height: 480px; }
+.bags { display: grid; grid-template-columns: repeat(3, 1fr); }
+.bag { padding: 28px 5vw 36px; border-top: 1px solid #e2d5c6; border-right: 1px solid #e2d5c6; }
+.bag h3 { font-family: Newsreader, serif; font-size: 32px; font-weight: 400; margin: 8px 0; }
+.bag .price { color: #b42318; }
+.story { display: grid; grid-template-columns: 1.1fr 0.9fr; }
+.story .ph { min-height: 460px; }
+.story div:last-child { padding: 48px 5vw; }
+h2 { font-family: Newsreader, serif; font-weight: 400; font-size: 46px; margin: 0 0 12px; }
+footer { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; padding: 36px 5vw 56px; border-top: 1px solid #e2d5c6; font-size: 14px; }
+@media (max-width: 700px) {
+  nav { display: none; }
+  .hero, .bags, .story, footer { grid-template-columns: 1fr; }
+  h1 { font-size: 46px; }
+  .bag { border-right: 0; }
+}
+</style>
+</head>
+<body>
+  <div class="bar">Roasted weekly · 12oz bags · Ground to order</div>
+  <header>
+    <div class="stamp">Low<br />Ember</div>
+    <div class="logo">Low Ember</div>
+    <nav><a href="#lots">Lots</a><a href="#brew">Brew</a><a href="#lots">Subscriptions</a></nav>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="stamp">No. 19</div>
+      <h1>Coffee for the second cup.</h1>
+      <p>Three lots on the bar this week. Roasted dark enough to taste like coffee, not so dark that the origin disappears. Ground when you order.</p>
+    </div>
+    <div class="hero-photo"><img src="../img/ember-1.jpg" alt="" /></div>
+  </section>
+  <section class="bags" id="lots">
+    <article class="bag"><p>Filter</p><h3>Night Lot</h3><p>Cocoa, brown sugar, a clean finish.</p><p class="price">$18 / 12oz</p></article>
+    <article class="bag"><p>Espresso</p><h3>Harbour</h3><p>Darker, for milk. Still sweet in the cup.</p><p class="price">$18 / 12oz</p></article>
+    <article class="bag"><p>Decaf</p><h3>Late Shift</h3><p>The same roaster, the caffeine taken out with water.</p><p class="price">$18 / 12oz</p></article>
+  </section>
+  <section class="story" id="brew">
+    <div class="ph"><img src="../img/ember-2.jpg" alt="" /></div>
+    <div>
+      <h2>How we tell you to brew it.</h2>
+      <p>30 grams of coffee. 500 grams of water just off the boil. A paper filter, rinsed. Pour slowly. If it tastes sharp, grind coarser. If it tastes flat, grind finer. That is the whole lesson.</p>
+      <p>The filter set is $36 and includes the cone. Bags renew every two or four weeks if you want them to. You can stop whenever the cupboard is full.</p>
+    </div>
+  </section>
+  <footer>
+    <div><div class="logo">Low Ember</div><p>Coffee. Shipping calculated at checkout.</p></div>
+    <div>Night Lot<br />Harbour<br />Late Shift<br />Filter set, $36</div>
+    <div>Brew guide<br />Wholesale<br />Visit the bar hours</div>
+  </footer>
+</body>
+</html>

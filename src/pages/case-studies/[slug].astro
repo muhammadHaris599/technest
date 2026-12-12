@@ -4,7 +4,9 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Metrics from "../../components/Metrics.astro";
 import Sections from "../../components/Sections.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import Picture from "../../components/Picture.astro";
 import { caseStudies, relatedCases } from "../../data/case-studies";
+import { casePhoto } from "../../data/photos";
 import { site } from "../../data/site";
 import { articleNode, breadcrumbs } from "../../lib/schema";
 
@@ -19,6 +21,7 @@ const trail = [
   { name: study.client, path },
 ];
 const related = relatedCases(study.slug);
+const photo = casePhoto[study.slug];
 ---
 
 <Base
@@ -42,6 +45,9 @@ const related = relatedCases(study.slug);
         <ul class="tags">
           {study.services.map((service) => <li>{service}</li>)}
         </ul>
+        {photo && (
+          <Picture id={photo} class="cover" sizes="(min-width: 900px) 1040px, 100vw" caption="Context photograph. Not the client’s premises." />
+        )}
       </div>
     </section>
     <section class="section" style="padding-top:0">

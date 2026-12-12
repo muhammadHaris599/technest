@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import "../styles/energy.css";
+import ResultRail from "../components/ResultRail.astro";
 import { site } from "../data/site";
 import { jsonLd } from "../lib/schema";
 import Header from "../components/Header.astro";
@@ -15,6 +17,8 @@ interface Props {
   schema?: object[];
   showBar?: boolean;
   published?: string;
+  preloadImage?: string;
+  showRail?: boolean;
 }
 const {
   title,
@@ -26,6 +30,8 @@ const {
   schema = [],
   showBar = true,
   published,
+  preloadImage,
+  showRail = true,
 } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const fullTitle = home ? "Digital Nyst — We Build Revenue Machines" : `${title} — Digital Nyst`;
@@ -63,6 +69,9 @@ const json = jsonLd(schema);
     <meta name="twitter:image" content={`${site.url}/og.png`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} type="image/avif" fetchpriority="high" />
+    )}
     <link rel="preload" href="/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={json} />
@@ -73,7 +82,9 @@ const json = jsonLd(schema);
     <main id="main">
       <slot />
     </main>
+    {showRail && <ResultRail />}
     <Footer />
+    <div class="cursor" data-cursor aria-hidden="true"></div>
     {showBar && (
       <div class="mobile-bar">
         <a href="/audit">Free audit</a>

@@ -3,6 +3,8 @@ import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import Picture from "../../components/Picture.astro";
+import { postPhoto } from "../../data/photos";
 import { articleNode, breadcrumbs } from "../../lib/schema";
 
 export async function getStaticPaths() {
@@ -38,6 +40,9 @@ const trail = [
         </p>
         <h1>{post.data.title}</h1>
         <p class="lede">{post.data.description}</p>
+        {postPhoto[post.id] && (
+          <Picture id={postPhoto[post.id]} class="cover" sizes="(min-width: 900px) 68ch, 100vw" />
+        )}
       </div>
     </section>
     <section class="section" style="padding-top:0">

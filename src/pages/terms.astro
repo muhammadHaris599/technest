@@ -11,7 +11,7 @@ const trail = [
 const description = "Terms of service for Digital Nyst engagements. Fees, ad spend, intellectual property, confidentiality, and the limits of what we promise.";
 ---
 
-<Base title="Terms of service" description={description} path="/terms" schema={[breadcrumbs(trail)]}>
+<Base title="Terms of service" description={description} path="/terms" showRail={false} schema={[breadcrumbs(trail)]}>
   <section class="page-hero">
     <div class="wrap prose">
       <Breadcrumbs items={trail} />

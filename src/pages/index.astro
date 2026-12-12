@@ -2,12 +2,18 @@
 import Base from "../layouts/Base.astro";
 import Form from "../components/Form.astro";
 import CtaBand from "../components/CtaBand.astro";
+import Picture from "../components/Picture.astro";
+import Chart from "../components/Chart.astro";
+import CaseSlides from "../components/CaseSlides.astro";
+import ServiceSlides from "../components/ServiceSlides.astro";
+import PostSlides from "../components/PostSlides.astro";
 import { site } from "../data/site";
 import { leaks, method } from "../data/method";
 import { plans, usd } from "../data/pricing";
 import { services } from "../data/services";
 import { caseStudies } from "../data/case-studies";
 import { getCollection } from "astro:content";
+import { postPhoto } from "../data/photos";
 
 const posts = (await getCollection("insights")).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
 const featured = caseStudies[0];
@@ -16,19 +22,34 @@ const rest = caseStudies.slice(2);
 const description = "We build revenue machines. Search, paid media, the site, and the follow-up, engineered so next month’s revenue is easier to earn than this month’s.";
 ---
 
-<Base title="We Build Revenue Machines" description={description} path="/" home>
-  <section class="hero">
-    <div class="wrap-wide hero-grid">
+<Base title="We Build Revenue Machines" description={description} path="/" home preloadImage="/media/window-1200.avif">
+  <section class="stage">
+    <div class="stage-bg" aria-hidden="true">
+      <img src="/media/window-1200.avif" alt="" width="1200" height="1500" />
+    </div>
+    <div class="wrap-wide stage-grid">
       <div>
         <p class="kicker"><i class="sq" aria-hidden="true"></i>Lahore · UK · US · EU · UAE</p>
-        <h1 class="display">We build revenue machines.</h1>
+        <h1 class="display kinetic">
+          <span>We build</span>
+          <span>revenue</span>
+          <span>machines.</span>
+        </h1>
         <p class="lede">AI-powered growth systems engineered for predictable scale. Search, paid media, the site, and the follow-up, built so next month’s revenue is easier to earn than this month’s.</p>
         <div class="cluster">
           <a class="btn btn-solid" href="/audit">Request the audit <span class="btn-arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-line" href={site.calendly} target="_blank" rel="noopener noreferrer">Book a call <span class="sr-only">(opens in a new tab)</span></a>
         </div>
       </div>
-      <ol class="ledger">
+      <div class="dash">
+        <canvas data-dash width="640" height="320" aria-label="Animated chart of revenue, consultations, and click-through"></canvas>
+        <p>Live sketch of three confirmed moves. Not a screenshot of a client account.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:1.5rem">
+    <div class="wrap-wide">
+      <ol class="ledger spread">
         <li>
           <strong>£30k → £450k</strong>
           <span>Monthly revenue, UK Shopify retailer. Organic search was the only channel. Under two years.</span>
@@ -103,6 +124,16 @@ const description = "We build revenue machines. Search, paid media, the site, an
     <div class="wrap-wide">
       <p class="section-index">03 — Selected work</p>
       <h2 class="block-title">Numbers we can stand next to.</h2>
+      <div class="work-visual">
+        <Chart
+          rows={[
+            { label: "Monthly revenue, UK retailer", before: "£30,000", after: "£450,000" },
+            { label: "Consultations / month", before: "22", after: "41" },
+            { label: "Transactional click-through", before: "20%", after: "34%" },
+          ]}
+        />
+        <Picture id="stacks" sizes="(min-width: 800px) 38vw, 100vw" caption="Shelves, not a client’s office." />
+      </div>
       <div class="work-feature">
         <a class="work-main" href={`/case-studies/${featured.slug}`}>
           <div>
@@ -121,35 +152,19 @@ const description = "We build revenue machines. Search, paid media, the site, an
           <span class="work-link">Read the case →</span>
         </a>
       </div>
-      <ul class="work-list">
-        {rest.map((study) => (
-          <li>
-            <a href={`/case-studies/${study.slug}`}>
-              <strong>{study.client}</strong>
-              <span>{study.title}</span>
-              <span>{study.market}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a class="all-link" href="/case-studies">All case studies</a>
+      <CaseSlides />
+      <div class="photo-row">
+        <Picture id="shop" sizes="(min-width: 800px) 40vw, 100vw" caption="A shop floor." />
+        <Picture id="chairs" sizes="(min-width: 800px) 28vw, 100vw" caption="A barbershop." />
+        <Picture id="clinic" sizes="(min-width: 800px) 28vw, 100vw" caption="A treatment room." />
+      </div>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
       <p class="section-index">04 — Services</p>
-      <h2 class="block-title">The system, by the part you need.</h2>
-      <div class="index-list">
-        {services.map((service, index) => (
-          <a class="index-row" href={`/services/${service.slug}`}>
-            <span class="index-num">{String(index + 1).padStart(2, "0")}</span>
-            <span class="index-name">{service.name}</span>
-            <span class="index-out">{service.title}</span>
-            <span class="index-go" aria-hidden="true">→</span>
-          </a>
-        ))}
-      </div>
+      <ServiceSlides />
     </div>
   </section>
 
@@ -215,29 +230,7 @@ const description = "We build revenue machines. Search, paid media, the site, an
 
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
-      <p class="section-index">07 — Insights</p>
-      <div class="feature-note">
-        {posts[0] && (
-          <a class="work-side" href={`/insights/${posts[0].id}`}>
-            <div>
-              <p class="kicker">{posts[0].data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
-              <h3>{posts[0].data.title}</h3>
-              <p>{posts[0].data.description}</p>
-            </div>
-            <span class="work-link">Read the note →</span>
-          </a>
-        )}
-        {posts[1] && (
-          <a class="work-side" href={`/insights/${posts[1].id}`}>
-            <div>
-              <p class="kicker">{posts[1].data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
-              <h3>{posts[1].data.title}</h3>
-              <p>{posts[1].data.description}</p>
-            </div>
-            <span class="work-link">Read the note →</span>
-          </a>
-        )}
-      </div>
+      <PostSlides />
     </div>
   </section>
 

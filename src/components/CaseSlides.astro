@@ -1,0 +1,21 @@
+---
+import Slider from "./Slider.astro";
+import Picture from "./Picture.astro";
+import { caseStudies } from "../data/case-studies";
+import { casePhoto } from "../data/photos";
+---
+
+<Slider label="Case studies" autoplay>
+  <div slot="title">
+    <p class="section-index">Work</p>
+    <h2 class="block-title">Engagements, unnamed.</h2>
+  </div>
+  {caseStudies.map((study) => (
+    <a class="slide-card" href={`/case-studies/${study.slug}`}>
+      {casePhoto[study.slug] && <Picture id={casePhoto[study.slug]} sizes="420px" />}
+      <p class="kicker">{study.timeframe}</p>
+      <h3>{study.title}</h3>
+      <p>{study.client} · {study.market}</p>
+    </a>
+  ))}
+</Slider>

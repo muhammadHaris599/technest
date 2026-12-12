@@ -1,0 +1,41 @@
+---
+import { photos } from "../data/photos";
+
+interface Props {
+  id: string;
+  priority?: boolean;
+  sizes?: string;
+  caption?: string;
+  class?: string;
+}
+const { id, priority = false, sizes = "(min-width: 900px) 720px, 100vw", caption, class: className } = Astro.props;
+const photo = photos[id];
+if (!photo) throw new Error(`Unknown photo: ${id}`);
+const src = (width: number, ext: string) => `/media/${id}-${width}.${ext}`;
+const wide = photo.width;
+---
+
+<figure class:list={["frame", className, { "is-priority": priority }]}>
+  <picture>
+    <source
+      type="image/avif"
+      srcset={`${src(640, "avif")} 640w, ${src(wide, "avif")} ${wide}w`}
+      sizes={sizes}
+    />
+    <source
+      type="image/webp"
+      srcset={`${src(640, "webp")} 640w, ${src(wide, "webp")} ${wide}w`}
+      sizes={sizes}
+    />
+    <img
+      src={src(640, "webp")}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
+      decoding="async"
+    />
+  </picture>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

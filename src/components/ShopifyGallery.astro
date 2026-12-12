@@ -1,14 +1,18 @@
 ---
 import { shots } from "../data/shopify-work";
+import Slider from "./Slider.astro";
 ---
 
 <section class="section" aria-labelledby="storefronts-title">
   <div class="wrap-wide">
-    <p class="section-index">Storefronts</p>
-    <h2 class="block-title" id="storefronts-title">Six catalogs, six homepages.</h2>
-    <p class="lede">Hover a screen to move through the page. Open it for the full length, desktop and phone.</p>
+    <p class="lede">Drag the row. Hover a screen to move through the page. Open it for the full length.</p>
+    <Slider label="Shopify storefronts" autoplay>
+      <div slot="title">
+        <p class="section-index">Storefronts</p>
+        <h2 class="block-title" id="storefronts-title">Six catalogs, six homepages.</h2>
+      </div>
     {shots.map((shot) => (
-      <article class="shot">
+      <article class="shot is-wide">
         <div class="shot-stage">
           <div class="laptop">
             <div class="laptop-screen device-screen">
@@ -74,6 +78,7 @@ import { shots } from "../data/shopify-work";
         </div>
       </article>
     ))}
+    </Slider>
   </div>
   <dialog class="lightbox" data-lightbox>
     <div class="lightbox-bar">

@@ -4,7 +4,9 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Sections from "../../components/Sections.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import ShopifyGallery from "../../components/ShopifyGallery.astro";
+import Picture from "../../components/Picture.astro";
 import { getService, services } from "../../data/services";
+import { servicePhoto } from "../../data/photos";
 import { breadcrumbs, faqPage, serviceNode } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -18,6 +20,7 @@ const trail = [
   { name: service.name, path },
 ];
 const others = services.filter((item) => item.slug !== service.slug).slice(0, 4);
+const photo = servicePhoto[service.slug];
 ---
 
 <Base
@@ -36,6 +39,7 @@ const others = services.filter((item) => item.slug !== service.slug).slice(0, 4)
         <a class="btn btn-solid" href="/audit">Request the audit <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-line" href="/contact">Talk to us</a>
       </div>
+      {photo && <Picture id={photo} class="cover" sizes="(min-width: 900px) 1040px, 100vw" />}
     </div>
   </section>
 

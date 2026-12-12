@@ -1,0 +1,21 @@
+---
+import Slider from "./Slider.astro";
+import Picture from "./Picture.astro";
+import { services } from "../data/services";
+import { servicePhoto } from "../data/photos";
+---
+
+<Slider label="Services" autoplay>
+  <div slot="title">
+    <p class="section-index">Services</p>
+    <h2 class="block-title">Pick a part of the machine.</h2>
+  </div>
+  {services.map((service, index) => (
+    <a class="slide-card" href={`/services/${service.slug}`}>
+      {servicePhoto[service.slug] && <Picture id={servicePhoto[service.slug]} sizes="420px" />}
+      <p class="kicker">{String(index + 1).padStart(2, "0")}</p>
+      <h3>{service.name}</h3>
+      <p>{service.title}</p>
+    </a>
+  ))}
+</Slider>

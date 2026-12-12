@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Form from "../components/Form.astro";
+import { site } from "../data/site";
+import { breadcrumbs } from "../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact" },
+];
+const description = "Contact Digital Nyst. Email hello@digitalnyst.com, call +92 307 7100846, or book a 30-minute call. Office in Gulberg 3, Lahore.";
+---
+
+<Base title="Contact" description={description} path="/contact" showBar={false} schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <Breadcrumbs items={trail} />
+        <p class="kicker">Contact</p>
+        <h1>Write, call, or pick a time.</h1>
+        <p class="lede">We reply by email. If you would rather talk first, the calendar is a 30-minute call.</p>
+        <p>
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br />
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </p>
+        <p>
+          {site.street}<br />
+          {site.locality}, {site.city}<br />
+          {site.country}
+        </p>
+        <p>
+          <a class="btn btn-line" href={site.calendly} data-calendly target="_blank" rel="noopener noreferrer">
+            Open the calendar <span class="sr-only">(loads here, or opens in a new tab)</span>
+          </a>
+        </p>
+        <div data-calendly-slot hidden></div>
+      </div>
+      <Form source="contact" subject="Digital Nyst website enquiry" variant="contact" />
+    </div>
+  </section>
+</Base>

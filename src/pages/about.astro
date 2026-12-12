@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Picture from "../components/Picture.astro";
+import { site, team, testimonials } from "../data/site";
+import { breadcrumbs } from "../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+];
+const description = "Digital Nyst is a revenue practice in Lahore working with companies in the UK, US, EU, and UAE. Nine years of search, media, and build.";
+---
+
+<Base title="About" description={description} path="/about" schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">About</p>
+      <h1>A senior practice. The strategist stays on the work.</h1>
+      <p class="lede">Digital Nyst builds revenue systems: search, paid media, the site, and the follow-up. We are based in Gulberg 3, Lahore, and we work with companies in the UK, the United States, the EU, and the UAE.</p>
+      <Picture id="corridor" class="cover" sizes="(min-width: 900px) 1040px, 100vw" caption="An office interior. Not a photograph of our Gulberg rooms." />
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>How we are set up</h2>
+        <p>A strategist stays on the account. Search, media, and build specialists join as the scope needs them. The page, the ad, and the follow-up are one engagement, so they do not contradict each other.</p>
+        <p>Nine years of this work. The industries we know well are B2B SaaS, fintech and compliance, ecommerce, healthcare, automotive, legal, and local services. We do not pretend to be a department of a hundred. The work is senior, and the reporting is something you can audit.</p>
+        <h2>How an account runs</h2>
+        <p>Diagnose, build, launch, compound. Week one is access and a ranked list of leaks. The weeks after are the fixes, then the publishing and the campaigns, then the weekly habit of keeping what earned. The readout is leads, calls, and revenue where the tracking can see them.</p>
+        <p class="tools">Tools we actually open: Ahrefs, Semrush, Google Search Console, GA4, Screaming Frog, Google Tag Manager, Looker Studio, HubSpot, Shopify, and WordPress.</p>
+        <Picture id="table" sizes="(min-width: 860px) 50vw, 100vw" caption="How a working session looks. The people are not our staff." />
+      </div>
+      <aside>
+        <p class="kicker">Office</p>
+        <p>
+          {site.street}<br />
+          {site.locality}, {site.city}<br />
+          {site.country}
+        </p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>
+      </aside>
+    </div>
+  </section>
+
+  {team.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="block-title">People</h2>
+        <ul class="work-list">
+          {team.map((person) => (
+            <li>
+              <article>
+                <img src={person.photo} alt={person.alt} width="160" height="160" />
+                <strong>{person.name}</strong>
+                <span>{person.role}</span>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {testimonials.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="block-title">Clients, in their words</h2>
+        {testimonials.map((item) => (
+          <blockquote>
+            <p>{item.quote}</p>
+            <footer>{item.name}, {item.role}</footer>
+          </blockquote>
+        ))}
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>

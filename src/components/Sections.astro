@@ -1,0 +1,19 @@
+---
+import type { Section } from "../lib/types";
+interface Props { sections: Section[]; }
+const { sections } = Astro.props;
+---
+
+<div class="blocks">
+  {sections.map((section) => (
+    <section class="block">
+      <h2>{section.heading}</h2>
+      {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {section.bullets && (
+        <ul>
+          {section.bullets.map((item) => <li>{item}</li>)}
+        </ul>
+      )}
+    </section>
+  ))}
+</div>

@@ -1,0 +1,120 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Sections from "../../components/Sections.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ShopifyGallery from "../../components/ShopifyGallery.astro";
+import Picture from "../../components/Picture.astro";
+import { getService, services } from "../../data/services";
+import { servicePhoto } from "../../data/photos";
+import { breadcrumbs, faqPage, serviceNode } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const path = `/services/${service.slug}`;
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: service.name, path },
+];
+const others = services.filter((item) => item.slug !== service.slug).slice(0, 4);
+const photo = servicePhoto[service.slug];
+---
+
+<Base
+  title={service.title}
+  description={service.description}
+  path={path}
+  schema={[breadcrumbs(trail), serviceNode(service.name, service.description, path), faqPage(service.faqs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">{service.name}</p>
+      <h1>{service.title}</h1>
+      <p class="lede">{service.lede}</p>
+      <div class="cluster">
+        <a class="btn btn-solid" href="/audit">Request the audit <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="/contact">Talk to us</a>
+      </div>
+      {photo && <Picture id={photo} class="cover" sizes="(min-width: 900px) 1040px, 100vw" />}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>{service.problem}</p>
+      </div>
+      <aside class="split-aside">
+        <p class="kicker">In the engagement</p>
+        <ul class="plain-list">
+          {service.includes.map((item) => <li>{item}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose">
+      <Sections sections={service.sections} />
+    </div>
+  </section>
+
+  {service.slug === "shopify-development" && <ShopifyGallery />}
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="block-title">How an engagement moves</h2>
+      <ol class="steps">
+        {service.steps.map((step, index) => (
+          <li>
+            <span class="kicker">0{index + 1}</span>
+            <strong>{step.title}</strong>
+            <p class="fine">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {service.links.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2 class="block-title">Where this showed up</h2>
+        <ul class="related">
+          {service.links.map((link) => (
+            <li><a href={link.href}><strong>{link.label}</strong></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap faq">
+      <h2 class="block-title">Questions</h2>
+      {service.faqs.map((faq) => (
+        <details>
+          <summary>{faq.q}</summary>
+          <div class="faq-a"><div><p>{faq.a}</p></div></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Adjacent</p>
+      <ul class="related">
+        {others.map((item) => (
+          <li><a href={`/services/${item.slug}`}><strong>{item.name}</strong> — {item.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

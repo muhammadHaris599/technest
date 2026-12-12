@@ -1,0 +1,98 @@
+---
+import { formServices, site } from "../data/site";
+
+interface Props {
+  source: string;
+  subject: string;
+  variant: "short" | "contact" | "audit";
+}
+const { source, subject, variant } = Astro.props;
+const id = (name: string) => `${source}-${name}`;
+---
+
+<div class="form-card">
+  <h2>{variant === "contact" ? "Write to us" : "Request the audit"}</h2>
+  <p class="form-note">
+    {variant === "contact"
+      ? "Tell us the business and what you want more of. We reply by email."
+      : "Name, email, and the site. We reply by email. A call is optional."}
+  </p>
+  <form action={site.formspree} method="POST">
+    <input type="hidden" name="_subject" value={subject} />
+    <input type="hidden" name="_next" value={`${site.url}/thank-you`} data-next />
+    <input type="hidden" name="source" value={source} />
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <label class="field">
+      <span>Name</span>
+      <input id={id("name")} name="name" type="text" autocomplete="name" required />
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input id={id("email")} name="email" type="email" autocomplete="email" required />
+    </label>
+    <label class="field">
+      <span>Website</span>
+      <input id={id("website")} name="website" type="text" inputmode="url" autocomplete="url" required={variant !== "contact"} />
+    </label>
+
+    {variant === "contact" && (
+      <label class="field">
+        <span>Phone <span class="fine">(optional)</span></span>
+        <input id={id("phone")} name="phone" type="tel" autocomplete="tel" />
+      </label>
+    )}
+
+    {variant === "audit" && (
+      <>
+        <label class="field">
+          <span>Monthly revenue <span class="fine">(optional)</span></span>
+          <select id={id("revenue")} name="monthly_revenue">
+            <option value="">Prefer not to say</option>
+            <option>Under $15,000</option>
+            <option>$15,000–$50,000</option>
+            <option>$50,000–$150,000</option>
+            <option>$150,000+</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Where should we look first?</span>
+          <select id={id("focus")} name="focus">
+            <option>Not sure yet</option>
+            <option>Search</option>
+            <option>Paid media</option>
+            <option>The website</option>
+            <option>Local / Google Business Profile</option>
+            <option>Email and repeat purchase</option>
+          </select>
+        </label>
+      </>
+    )}
+
+    {variant === "contact" && (
+      <fieldset>
+        <legend>What should we look at?</legend>
+        <div class="checks">
+          {formServices.map((service) => (
+            <label>
+              <input type="checkbox" name="services" value={service} />
+              {service}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+
+    {variant !== "short" && (
+      <label class="field">
+        <span>What is going on <span class="fine">(optional)</span></span>
+        <textarea id={id("message")} name="message" rows="5"></textarea>
+      </label>
+    )}
+
+    <button class="btn btn-solid" type="submit">
+      {variant === "contact" ? "Send" : "Request the audit"} <span class="btn-arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="form-note">We use this only to reply. Read the <a href="/privacy">privacy policy</a>.</p>
+  </form>
+</div>

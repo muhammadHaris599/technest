@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+
+const description = "That page is not on the Digital Nyst site.";
+---
+
+<Base title="Page not found" description={description} path="/404" noindex showBar={false} showRail={false}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">404</p>
+      <h1>That page is not here.</h1>
+      <p class="lede">The address may have moved. The work, the services, and the audit are still where they were.</p>
+      <div class="cluster">
+        <a class="btn btn-solid" href="/">Home</a>
+        <a class="btn btn-line" href="/case-studies">Work</a>
+        <a class="btn btn-line" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
+</Base>

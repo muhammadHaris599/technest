@@ -1,0 +1,30 @@
+---
+import { site } from "../data/site";
+interface Props { title?: string; text?: string; }
+const {
+  title = "Tell us where the revenue is leaking.",
+  text = "The audit is free. The call is 30 minutes. Either one is enough to start.",
+} = Astro.props;
+---
+
+<section class="cta-band section">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cluster">
+      <a class="btn btn-solid" href="/audit">Request the audit <span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href={site.calendly} target="_blank" rel="noopener noreferrer">
+        Book a call <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 800px) {
+    .cta-grid { grid-template-columns: 1.4fr auto; align-items: end; }
+  }
+</style>

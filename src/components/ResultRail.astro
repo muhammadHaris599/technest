@@ -1,0 +1,41 @@
+---
+import Slider from "./Slider.astro";
+import { caseStudies } from "../data/case-studies";
+import { casePhoto } from "../data/photos";
+import Picture from "./Picture.astro";
+
+const cards = caseStudies.map((study) => {
+  let metric = "";
+  for (const group of study.results || []) {
+    for (const item of group.items) {
+      if (item.kind === "range") {
+        metric = `${item.before} → ${item.after}`;
+        break;
+      }
+      if (!metric && item.kind === "single") metric = item.value;
+    }
+    if (metric) break;
+  }
+  return { study, metric };
+});
+---
+
+<section class="section" aria-label="Results">
+  <div class="wrap-wide">
+    <Slider label="Results" autoplay>
+      <div slot="title">
+        <p class="section-index">Results</p>
+        <h2 class="block-title">What the work did.</h2>
+      </div>
+      {cards.map(({ study, metric }) => (
+        <a class="slide-card" href={`/case-studies/${study.slug}`}>
+          {casePhoto[study.slug] && <Picture id={casePhoto[study.slug]} sizes="420px" />}
+          <p class="kicker">{study.market}</p>
+          <h3>{study.client}</h3>
+          {metric && <p class="metric">{metric}</p>}
+          <p>{study.title}</p>
+        </a>
+      ))}
+    </Slider>
+  </div>
+</section>

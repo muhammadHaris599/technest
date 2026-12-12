@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ration Seven</title>
+<style>
+@font-face { font-family: Archivo; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f6f3; color: #111; font-family: Archivo, sans-serif; }
+img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a { color: inherit; text-decoration: none; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 16px 4vw; border-bottom: 1px solid #ddd; }
+.logo { font-weight: 700; letter-spacing: -0.04em; font-size: 22px; }
+nav { display: flex; gap: 18px; font-size: 14px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 70vh; border-bottom: 1px solid #ddd; }
+.hero-copy { padding: 8vh 4vw; display: flex; flex-direction: column; justify-content: flex-end; }
+h1 { font-size: clamp(48px, 6vw, 80px); line-height: 0.9; letter-spacing: -0.045em; margin: 0 0 16px; }
+.mark { color: #ff4d1a; }
+.hero-photo { background: #eceae4; min-height: 420px; }
+.products { display: grid; grid-template-columns: 1fr 1fr; }
+.product { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 22px 4vw; border-bottom: 1px solid #ddd; border-right: 1px solid #ddd; align-items: center; }
+.swatch { height: 140px; background: #eceae4; }
+.price { color: #ff4d1a; }
+.facts { display: grid; grid-template-columns: 0.8fr 1.2fr; }
+.panel { padding: 48px 4vw; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel td { padding: 10px 0; border-bottom: 1px solid #ddd; }
+h2 { font-size: 40px; letter-spacing: -0.04em; margin: 0 0 12px; }
+footer { display: flex; justify-content: space-between; padding: 28px 4vw 48px; font-size: 14px; }
+@media (max-width: 700px) {
+  nav { display: none; }
+  .hero, .products, .facts { grid-template-columns: 1fr; }
+  .product { border-right: 0; }
+  h1 { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">RATION SEVEN</div>
+    <nav><a href="#daily">Daily</a><a href="#facts">Label</a><a href="#daily">Subscribe</a></nav>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="mark">Daily minerals. Weighed.</p>
+      <h1>A dose you can count.</h1>
+      <p>Four products. Each one lists the amount per serving on the front, not only on a panel you have to unfold. No blends with unnamed doses.</p>
+    </div>
+    <div class="hero-photo"><img src="../img/ration-1.jpg" alt="" /></div>
+  </section>
+  <section class="products" id="daily">
+    <article class="product"><div class="swatch"><img src="../img/ration-2.jpg" alt="" /></div><div><h3>Daily Mineral</h3><p>Magnesium, zinc, and the rest of a short list.</p><p class="price">$39</p></div></article>
+    <article class="product"><div class="swatch" style="background:#111"></div><div><h3>Training Protein</h3><p>24 grams. One ingredient named on the front.</p><p class="price">$54</p></div></article>
+    <article class="product"><div class="swatch" style="background:#ff4d1a"></div><div><h3>Electrolyte</h3><p>Sodium, potassium. For the session, not the desk.</p><p class="price">$28</p></div></article>
+    <article class="product"><div class="swatch" style="background:#c8c4ba"></div><div><h3>Omega</h3><p>A measured softgel. The oil is named.</p><p class="price">$32</p></div></article>
+  </section>
+  <section class="facts" id="facts">
+    <div class="panel" style="background:#111;color:#f6f6f3">
+      <h2>Read the front.</h2>
+      <p>If a number matters, it is on the face of the pouch. Serving size, amount, and what the powder actually is.</p>
+    </div>
+    <div class="panel">
+      <p>Daily Mineral, per serving</p>
+      <table>
+        <tr><td>Magnesium</td><td>120 mg</td></tr>
+        <tr><td>Zinc</td><td>8 mg</td></tr>
+        <tr><td>Serving</td><td>2 capsules</td></tr>
+        <tr><td>Bottle</td><td>30 days</td></tr>
+      </table>
+    </div>
+  </section>
+  <footer><span>Ration Seven</span><span>Ships in 2 days</span><span>Label on every pouch</span></footer>
+</body>
+</html>

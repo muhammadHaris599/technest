@@ -1,0 +1,34 @@
+---
+import type { ResultGroup } from "../lib/types";
+import Chart from "./Chart.astro";
+interface Props { groups: ResultGroup[]; }
+const { groups } = Astro.props;
+const chartRows = groups
+  .flatMap((group) => group.items)
+  .filter((item) => item.kind === "range" && /^[$£]?[\d,]+$/.test(item.before) && /^[$£]?[\d,]+$/.test(item.after))
+  .slice(0, 4)
+  .map((item) => ({ label: item.label, before: item.before, after: item.after }));
+---
+
+{chartRows.length > 0 && <Chart rows={chartRows} />}
+
+{groups.map((group) => (
+  <div>
+    <h2>{group.title}</h2>
+    <ul class="metrics">
+      {group.items.map((item) => (
+        <li>
+          <p class="metric-label">{item.label}</p>
+          {item.kind === "range" ? (
+            <p class="metric-range">
+              <span>{item.before}</span><span class="metric-to">to</span><span>{item.after}</span>
+            </p>
+          ) : (
+            <p class="metric-single">{item.value}</p>
+          )}
+          {item.kind === "range" && <p class="metric-change">{item.change}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+))}

@@ -1,0 +1,238 @@
+---
+import Base from "../layouts/Base.astro";
+import Form from "../components/Form.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Picture from "../components/Picture.astro";
+import Chart from "../components/Chart.astro";
+import CaseSlides from "../components/CaseSlides.astro";
+import ServiceSlides from "../components/ServiceSlides.astro";
+import PostSlides from "../components/PostSlides.astro";
+import { site } from "../data/site";
+import { leaks, method } from "../data/method";
+import { plans, usd } from "../data/pricing";
+import { services } from "../data/services";
+import { caseStudies } from "../data/case-studies";
+import { getCollection } from "astro:content";
+import { postPhoto } from "../data/photos";
+
+const posts = (await getCollection("insights")).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
+const featured = caseStudies[0];
+const second = caseStudies[1];
+const rest = caseStudies.slice(2);
+const description = "We build revenue machines. Search, paid media, the site, and the follow-up, engineered so next month’s revenue is easier to earn than this month’s.";
+---
+
+<Base title="We Build Revenue Machines" description={description} path="/" home preloadImage="/media/window-1200.avif">
+  <section class="stage">
+    <div class="stage-bg" aria-hidden="true">
+      <img src="/media/window-1200.avif" alt="" width="1200" height="1500" />
+    </div>
+    <div class="wrap-wide stage-grid">
+      <div>
+        <p class="kicker"><i class="sq" aria-hidden="true"></i>Lahore · UK · US · EU · UAE</p>
+        <h1 class="display kinetic">
+          <span>We build</span>
+          <span>revenue</span>
+          <span>machines.</span>
+        </h1>
+        <p class="lede">AI-powered growth systems engineered for predictable scale. Search, paid media, the site, and the follow-up, built so next month’s revenue is easier to earn than this month’s.</p>
+        <div class="cluster">
+          <a class="btn btn-solid" href="/audit">Request the audit <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href={site.calendly} target="_blank" rel="noopener noreferrer">Book a call <span class="sr-only">(opens in a new tab)</span></a>
+        </div>
+      </div>
+      <div class="dash">
+        <canvas data-dash width="640" height="320" aria-label="Animated chart of revenue, consultations, and click-through"></canvas>
+        <p>Live sketch of three confirmed moves. Not a screenshot of a client account.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:1.5rem">
+    <div class="wrap-wide">
+      <ol class="ledger spread">
+        <li>
+          <strong>£30k → £450k</strong>
+          <span>Monthly revenue, UK Shopify retailer. Organic search was the only channel. Under two years.</span>
+        </li>
+        <li>
+          <strong>22 → 41</strong>
+          <span>Consultation requests a month for a Metro Detroit immigration firm, in nine months. +86%.</span>
+        </li>
+        <li>
+          <strong>20% → 34%</strong>
+          <span>Average click-through on transactional keywords, across client accounts.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <div class="marquee-group">
+          {["Search", "AI search", "Google Ads", "Meta", "TikTok", "Shopify", "WordPress", "Email", "Local", "White-label"].map((item) => (
+            <>
+              <span>{item}</span>
+              <i class="dot"></i>
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section class="band-ink section">
+    <div class="wrap-wide">
+      <p class="section-index">01 — The leak</p>
+      <h2 class="block-title">The leak is rarely traffic.</h2>
+      <p class="lede">Sites we inherit are busy and under-earning. The fix is specific. It is not a larger report.</p>
+      <ol class="leaks">
+        {leaks.map((leak) => (
+          <li>
+            <span>{leak.n}</span>
+            <div>
+              <h3>{leak.title}</h3>
+              <p>{leak.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="wrap-wide method-grid">
+      <div class="method-intro">
+        <p class="section-index">02 — The method</p>
+        <h2 class="block-title">Diagnose. Build. Launch. Compound.</h2>
+        <p>Four moves, in that order, on every engagement. The volume follows the retainer. The sequence does not change.</p>
+        <a class="all-link" href="/process">Read the process</a>
+      </div>
+      <ol class="method-steps">
+        {method.map((step) => (
+          <li>
+            <div class="n">{step.n}</div>
+            <h3>{step.name}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap-wide">
+      <p class="section-index">03 — Selected work</p>
+      <h2 class="block-title">Numbers we can stand next to.</h2>
+      <div class="work-visual">
+        <Chart
+          rows={[
+            { label: "Monthly revenue, UK retailer", before: "£30,000", after: "£450,000" },
+            { label: "Consultations / month", before: "22", after: "41" },
+            { label: "Transactional click-through", before: "20%", after: "34%" },
+          ]}
+        />
+        <Picture id="stacks" sizes="(min-width: 800px) 38vw, 100vw" caption="Shelves, not a client’s office." />
+      </div>
+      <div class="work-feature">
+        <a class="work-main" href={`/case-studies/${featured.slug}`}>
+          <div>
+            <p class="kicker">{featured.market} · {featured.timeframe}</p>
+            <h3>{featured.title}</h3>
+            <p>Consultation requests 22 to 41 a month. Business-immigration leads 9 to 19.</p>
+          </div>
+          <span class="work-link">Read the case →</span>
+        </a>
+        <a class="work-side" href={`/case-studies/${second.slug}`}>
+          <div>
+            <p class="kicker">{second.market} · {second.timeframe}</p>
+            <h3>{second.title}</h3>
+            <p>£30k to £450k a month. Organic was the only channel.</p>
+          </div>
+          <span class="work-link">Read the case →</span>
+        </a>
+      </div>
+      <CaseSlides />
+      <div class="photo-row">
+        <Picture id="shop" sizes="(min-width: 800px) 40vw, 100vw" caption="A shop floor." />
+        <Picture id="chairs" sizes="(min-width: 800px) 28vw, 100vw" caption="A barbershop." />
+        <Picture id="clinic" sizes="(min-width: 800px) 28vw, 100vw" caption="A treatment room." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap-wide">
+      <p class="section-index">04 — Services</p>
+      <ServiceSlides />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap-wide">
+      <p class="section-index">Proof, kept plain</p>
+      <ul class="proof-line">
+        <li>
+          <strong data-count="15">15+</strong>
+          <span>SaaS and ecommerce companies on an AI-search program.</span>
+        </li>
+        <li>
+          <strong data-count="9">9+</strong>
+          <span>Years of search and revenue work. UK, US, EU, and UAE.</span>
+        </li>
+        <li>
+          <strong>14 → 47</strong>
+          <span>Keywords in the top 3 for the Metro Detroit immigration firm.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="section-index">05 — Retainers</p>
+      <h2 class="block-title">Three monthly numbers. USD.</h2>
+      <p class="fine">Media spend is paid to the platforms and is not inside the fee. The final quote still depends on scope, spend, and competition.</p>
+      <div class="price-row">
+        {plans.map((plan) => (
+          <article class:list={{ "is-emphasis": "emphasis" in plan && plan.emphasis }}>
+            <h3>{plan.name}</h3>
+            <p class="sum">{usd(plan.price)}</p>
+            <p class="per">per month</p>
+            <p>{plan.fit}</p>
+            <ul>
+              {plan.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <a class="all-link" href="/pricing">Compare the retainers</a>
+    </div>
+  </section>
+
+  <section class="section" id="audit">
+    <div class="wrap split">
+      <div>
+        <p class="section-index">06 — The audit</p>
+        <h2 class="block-title">Free Revenue Leak Audit.</h2>
+        <p class="lede">Send the site. We come back with where revenue is slipping, in writing. Book the call if you would rather talk it through.</p>
+        <ul class="plain-list">
+          <li>Queries you should own that a competitor answers</li>
+          <li>Pages that rank and waste the click</li>
+          <li>A local profile sending the wrong call</li>
+          <li>Paid terms buying research, not buyers</li>
+          <li>Tracking that cannot tell a lead from a bounce</li>
+        </ul>
+      </div>
+      <Form source="home" subject="Revenue Leak Audit request" variant="short" />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap-wide">
+      <PostSlides />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

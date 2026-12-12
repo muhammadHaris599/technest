@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const description = "We have the request. Digital Nyst will reply by email.";
+---
+
+<Base title="Request received" description={description} path="/thank-you" noindex showBar={false} showRail={false}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Received</p>
+      <h1>We have it.</h1>
+      <p class="lede">We reply by email. If you would rather talk this week, book the 30 minutes.</p>
+      <div class="cluster">
+        <a class="btn btn-solid" href={site.calendly} target="_blank" rel="noopener noreferrer">Book a call <span class="sr-only">(opens in a new tab)</span></a>
+        <a class="btn btn-line" href="/">Back home</a>
+      </div>
+    </div>
+  </section>
+</Base>

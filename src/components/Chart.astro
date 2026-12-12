@@ -1,0 +1,38 @@
+---
+interface Row {
+  label: string;
+  before: string;
+  after: string;
+}
+interface Props {
+  rows: Row[];
+  caption?: string;
+}
+const { rows, caption = "Before, then after. The red bar is the later figure." } = Astro.props;
+
+function valueOf(raw: string) {
+  const n = Number(raw.replace(/[£$,]/g, "").replace(/[^\d.]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+---
+
+<figure class="chart">
+  <div class="chart-key" aria-hidden="true"><span>Before</span><span>After</span></div>
+  {rows.map((row) => {
+    const beforeN = valueOf(row.before);
+    const afterN = valueOf(row.after);
+    const max = Math.max(beforeN, afterN, 1);
+    const beforeP = Math.max(4, (beforeN / max) * 100);
+    const afterP = Math.max(4, (afterN / max) * 100);
+    return (
+      <div class="chart-row">
+        <p>{row.label}</p>
+        <div class="bars" role="img" aria-label={`${row.label}: ${row.before} to ${row.after}`}>
+          <span style={`--p:${beforeP.toFixed(1)}`}><em>{row.before}</em></span>
+          <span class="is-after" style={`--p:${afterP.toFixed(1)}`}><em>{row.after}</em></span>
+        </div>
+      </div>
+    );
+  })}
+  <figcaption>{caption}</figcaption>
+</figure>

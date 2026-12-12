@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Picture from "../components/Picture.astro";
+import { method } from "../data/method";
+import { breadcrumbs } from "../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Process", path: "/process" },
+];
+const description = "The Compound Method: Diagnose, Build, Launch, Compound. How a Digital Nyst engagement actually runs, from the first week to the monthly readout.";
+---
+
+<Base title="Process" description={description} path="/process" schema={[breadcrumbs(trail)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">The Compound Method</p>
+      <h1>Diagnose. Build. Launch. Compound.</h1>
+      <p class="lede">The shape is the same on every retainer. The volume follows the tier. We do not skip the diagnosis because a channel is impatient.</p>
+      <Picture id="papers" class="cover" sizes="(min-width: 900px) 1040px, 100vw" caption="The first week is still a page and a pen." />
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ol class="method-steps">
+        {method.map((step) => (
+          <li>
+            <div class="n">{step.n}</div>
+            <h2>{step.name}</h2>
+            <p>{step.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="band-ink section">
+    <div class="wrap">
+      <h2 class="block-title">What you have in hand at day 30</h2>
+      <p class="lede">A ranked leak list, tracking that can see a lead, and the first pages or campaigns aimed at the leaks we named. Not a rebrand. Not a 90-slide deck.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

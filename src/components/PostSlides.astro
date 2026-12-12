@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import Slider from "./Slider.astro";
+import Picture from "./Picture.astro";
+import { postPhoto } from "../data/photos";
+
+const posts = (await getCollection("insights")).sort((a, b) => +b.data.date - +a.data.date);
+---
+
+<Slider label="Insights" autoplay>
+  <div slot="title">
+    <p class="section-index">Insights</p>
+    <h2 class="block-title">Notes from the work.</h2>
+  </div>
+  {posts.map((post) => (
+    <a class="slide-card" href={`/insights/${post.id}`}>
+      {postPhoto[post.id] && <Picture id={postPhoto[post.id]} sizes="420px" />}
+      <p class="kicker">{post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+      <h3>{post.data.title}</h3>
+      <p>{post.data.description}</p>
+    </a>
+  ))}
+</Slider>

@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { plans, usd } from "../data/pricing";
+import { site } from "../data/site";
+import { breadcrumbs, offerCatalog } from "../lib/schema";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Pricing", path: "/pricing" },
+];
+const description = "Digital Nyst retainers: Starter $999, Growth $1,799, Scale $2,799 per month. Media spend is separate.";
+---
+
+<Base title="Pricing" description={description} path="/pricing" schema={[breadcrumbs(trail), offerCatalog()]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">Pricing</p>
+      <h1>Three retainers. The work is the variable.</h1>
+      <p class="lede">USD, billed monthly. Advertising spend is paid to the platforms and is not inside these numbers. The final quote still depends on scope, spend, and how crowded the market is.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="price-row">
+        {plans.map((plan) => (
+          <article class:list={{ "is-emphasis": "emphasis" in plan && plan.emphasis }}>
+            <h2>{plan.name}</h2>
+            <p class="sum">{usd(plan.price)}</p>
+            <p class="per">per month</p>
+            <p>{plan.fit}</p>
+            <ul>
+              {plan.points.map((point) => <li>{point}</li>)}
+            </ul>
+            <a class="btn btn-solid" href={site.calendly} target="_blank" rel="noopener noreferrer">Choose {plan.name} <span class="sr-only">(opens in a new tab)</span></a>
+          </article>
+        ))}
+      </div>
+      <p class="fine" style="margin-top:1.5rem">Not sure which tier? <a href="/audit">Request the audit</a> and we will say. White-label accounts start from the same three numbers, then get scoped.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

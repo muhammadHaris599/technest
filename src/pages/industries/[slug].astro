@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Metrics from "../../components/Metrics.astro";
+import Picture from "../../components/Picture.astro";
+import { casePhoto } from "../../data/photos";
+import { getIndustry, industries } from "../../data/industries";
+import { getCase } from "../../data/case-studies";
+import { breadcrumbs, serviceNode } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+const { industry } = Astro.props;
+const path = `/industries/${industry.slug}`;
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Industries", path: "/industries" },
+  { name: industry.name, path },
+];
+const cases = industry.cases.map((slug) => getCase(slug));
+---
+
+<Base
+  title={industry.title}
+  description={industry.description}
+  path={path}
+  schema={[breadcrumbs(trail), serviceNode(industry.name, industry.description, path)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={trail} />
+      <p class="kicker">{industry.name}</p>
+      <h1>{industry.title}</h1>
+      <p class="lede">{industry.lede}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose">
+      {industry.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+  {cases.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        {cases.map((study) => (
+          <article class="block" style="margin-bottom:2.5rem">
+            {casePhoto[study.slug] && (
+              <Picture id={casePhoto[study.slug]} class="cover" sizes="(min-width: 900px) 1040px, 100vw" caption="Context photograph. Not the client’s premises." />
+            )}
+            <p class="kicker">{study.market} · {study.timeframe}</p>
+            <h2>{study.client}</h2>
+            <p>{study.lede}</p>
+            {study.results && <Metrics groups={study.results} />}
+            <p><a href={`/case-studies/${study.slug}`}>Read the case</a></p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>

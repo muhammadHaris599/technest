@@ -1,0 +1,56 @@
+---
+import { site } from "../data/site";
+import { services } from "../data/services";
+import Logo from "./Logo.astro";
+const year = 2026;
+---
+
+<footer class="footer">
+  <div class="wrap-wide footer-grid">
+    <div>
+      <a class="logo" href="/" aria-label="Digital Nyst, home"><Logo /></a>
+      <p>Revenue systems for companies that intend to be larger next year.</p>
+      <address>
+        {site.street}<br />
+        {site.locality}, {site.city}<br />
+        {site.country}
+      </address>
+    </div>
+    <div>
+      <h2>Work</h2>
+      <ul>
+        <li><a href="/case-studies">Case studies</a></li>
+        <li><a href="/industries">Industries</a></li>
+        <li><a href="/industries/local-business">Local business</a></li>
+        <li><a href="/process">Process</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/insights">Insights</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        {services.map((service) => (
+          <li><a href={`/services/${service.slug}`}>{service.name}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+        <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="/audit">Revenue Leak Audit</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap-wide legal-row">
+    <span>© {year} Digital Nyst</span>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+  </div>
+</footer>
